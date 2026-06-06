@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artisans Nest | Premium Streetwear & Apparel</title>
+    <style>
+        /* --- Reset & Core Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-color: #0d0d0d;
+            --surface-color: #161616;
+            --surface-card: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #a6a6a6;
+            --accent-glow: linear-gradient(45deg, #ff416c, #ff4b2b);
+            --accent-solid: #ff416c;
+            --border-color: #2b2b2b;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- Announcement Bar --- */
+        .announcement-bar {
+            background: var(--accent-glow);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* --- Header / Nav --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(13, 13, 13, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent-solid);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--accent-solid);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: bold;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(13,13,13,1)), url('https://images.unsplash.com/photo-1509281373149-e957c6296406?q=80&w=1600') center/cover no-repeat;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+            background: linear-gradient(#fff, #999);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            background: #fff;
+            color: #000;
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* --- Retail Banner --- */
+        .retail-banner {
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 8%;
+        }
+
+        .retail-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .retail-text p {
+            color: var(--text-muted);
+        }
+
+        /* --- Sections Layout Base --- */
+        .section {
+            padding: 100px 5% 60px 5%;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        /* --- NEW SECTION: Timeline Roots --- */
+        .timeline-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            background-color: var(--border-color);
+            top: 0; bottom: 0; left: 50%;
+            margin-left: -1px;
+        }
+
+        .timeline-block {
+            padding: 10px 40px;
+            position: relative;
+            background-color: transparent;
+            width: 50%;
+        }
+
+        .timeline-block::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            right: -6px;
+            background-color: #fff;
+            border: 2px solid var(--accent-solid);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left-block { left: 0; text-align: right; }
+        .right-block { left: 50%; text-align: left; }
+        .right-block::after { left: -6px; }
+
+        .timeline-content {
+            padding: 20px;
+            background: var(--surface-color);
+            position: relative;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-date {
+            font-weight: 800;
+            color: var(--accent-solid);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* --- NEW SECTION: Behind The Scenes/Process --- */
+        .process-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .process-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .process-card img {
+            width: 100%; height: 260px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.4s;
+        }
+
+        .process-card:hover img {
+            filter: grayscale(0%);
+        }
+
+        .process-info { padding: 25px; }
+        .process-step { font-size: 0.8rem; font-weight: bold; color: var(--accent-solid); text-transform: uppercase; margin-bottom: 5px; }
+        .process-info h4 { font-size: 1.2rem; text-transform: uppercase; margin-bottom: 10px; }
+        .process-info p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+        /* --- NEW SECTION: Brand Manifesto Bold Statement --- */
+        .manifesto-banner {
+            background-color: #000;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 100px 10%;
+            text-align: center;
+        }
+
+        .manifesto-banner h2 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.3;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .manifesto-banner span {
+            background: var(--accent-glow);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- NEW SECTION: Testimonials / Journal Reviews Slider --- */
+        .journal-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 50px;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .review-slide {
+            display: none;
+        }
+
+        .review-slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .review-quote {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+
+        .review-author {
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            color: var(--accent-solid);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .control-dot {
+            width: 8px; height: 8px;
+            background-color: #444;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .control-dot.active { background-color: #fff; }
+
+        /* --- Filterable Shop Section --- */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            border-color: #fff;
+            color: #fff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background-color: #1a1a1a;
+            overflow: hidden;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #fff;
+            color: #000;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: #fff;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* --- Section: Philosophy --- */
+        .philosophy {
+            background-color: var(--surface-color);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .philosophy-content {
+            padding: 80px 10%;
+        }
+
+        .philosophy-image {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            background: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800') center/cover no-repeat;
+        }
+
+        /* --- Section: Lookbook --- */
+        .lookbook-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .lookbook-item {
+            position: relative;
+            height: 450px;
+            overflow: hidden;
+            background-color: #222;
+        }
+
+        .lookbook-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .lookbook-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .lookbook-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Section: Size Guide Link Block --- */
+        .size-banner {
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1524275539700-cf51138f6d9b?q=80&w=1200') center/cover;
+            padding: 80px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- Section: Community / IG Feed --- */
+        .ig-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .ig-post {
+            aspect-ratio: 1 / 1;
+            background-color: #222;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ig-post img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ig-post-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .ig-post:hover .ig-post-overlay {
+            opacity: 1;
+        }
+
+        /* --- Section: FAQs --- */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, margin-top 0.3s ease;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 15px;
+        }
+
+        .faq-toggle {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+
+        /* --- Slide-Out Cart Canvas --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0; right: -400px;
+            width: 400px; height: 100%;
+            background-color: var(--surface-color);
+            border-left: 1px solid var(--border-color);
+            z-index: 200;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .close-cart-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 15px;
+        }
+
+        .cart-item-img {
+            width: 70px; height: 90px;
+            object-fit: cover;
+            background-color: #222;
+        }
+
+        .cart-item-details {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* --- Modal Backdrop & Size Guide --- */
+        .modal-backdrop {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 150;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .close-modal-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .size-table th, .size-table td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .size-table th { background-color: var(--surface-card); }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 60px 5%;
+            background-color: #080808;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(2, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h4 { font-size: 1.3rem; margin-bottom: 15px; text-transform: uppercase; }
+        .footer-brand p { color: var(--text-muted); max-width: 300px; line-height: 1.6; }
+        .footer-links h5 { text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+        .footer-links a:hover { color: #fff; }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+        }
+
+        /* --- Utility Overlay Background --- */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 190;
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 968px) {
+            .philosophy { grid-template-columns: 1fr; }
+            .lookbook-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-showcase { grid-template-columns: 1fr; }
+            .timeline-container::after { left: 31px; }
+            .timeline-block { width: 100%; padding-left: 70px; padding-right: 20px; }
+            .left-block { text-align: left; }
+            .left-block::after, .right-block::after { left: 25px; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .manifesto-banner h2 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .retail-banner { text-align: center; justify-content: center; gap: 20px; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="announcement-bar">
+        ⚡ Enjoy 10% OFF on all Prepaid Orders ⚡
+    </div>
+
+    <header>
+        <div class="logo" onclick="window.scrollTo(0,0)">Artisans Nest</div>
+        <nav class="nav-links">
+            <a href="#shop">Shop</a>
+            <a href="#story">Our Story</a>
+            <a href="#process">The Craft</a>
+            <a href="#faqs">Support</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="cart-icon-btn" id="openCartBtn">
+                🛒 <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to the Nest</h1>
+        <p>Carefully crafted streetwear essentials designed for the underground subculture community.</p>
+        <a href="#shop" class="btn">Explore Collection</a>
+    </section>
+
+    <div class="retail-banner">
+        <div class="retail-text">
+            <h3>Visit Us In-Store</h3>
+            <p>Experience the quality physically. Now available on-shelves at <strong>@kix_india</strong>, Indore.</p>
+        </div>
+        <a href="https://instagram.com/kix_india" target="_blank" class="btn btn-outline">Find Store</a>
+    </div>
+
+    <section class="section" id="story">
+        <h2 class="section-title">Where We Started</h2>
+        <p class="section-subtitle">Our journey from an idea to reality.</p>
+        
+        <div class="timeline-container">
+            <div class="timeline-block left-block">
+                <div class="timeline-content">
+                    <div class="timeline-date">Late 2024</div>
+                    <h4>The Blueprint Phase</h4>
+                    <p>Artisans Nest was born in a small space, driven by a simple goal: to fix the lack of high-weight, boxy silhouettes in the local streetwear market. We started sketching out typography tags and experimenting with patterns.</p>
+                </div>
+            </div>
+            <div class="timeline-block right-block">
+                <div class="timeline-content">
+                    <div class="timeline-date">Mid 2025</div>
+                    <h4>The First Sample Runs</h4>
+                    <p>We rejected over 15 sample fabric runs before locking in our signature 100% combed cotton. We released Sample v1.0 to our closest circle of underground creators, testing how it held up through washes and daily wear.</p>
+                </div>
+            </div>
+            <div class="timeline-block left-block">
+                <div class="timeline-content">
+                    <div class="timeline-date">Early 2026</div>
+                    <h4>Going Digital & Community-First</h4>
+                    <p>We built our digital storefront and officially launched online. Instead of running generic ads, we built our presence entirely through behind-the-scenes transparency and direct word-of-mouth across the #NestCommunity.</p>
+                </div>
+            </div>
+            <div class="timeline-block right-block">
+                <div class="timeline-content">
+                    <div class="timeline-date">Present Day</div>
+                    <h4>The Retail Footprint</h4>
+                    <p>To give our community a tactile, in-person experience, we stepped out of the digital space and partnered with Indore’s premium store setup, <strong>@kix_india</strong>, bringing physical drops directly onto retail shelves.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="manifesto-banner">
+        <h2>We don't manufacture lines for the masses. We compose <span>structural essentials</span> designed to last.</h2>
+    </section>
+
+    <section class="section" id="shop">
+        <h2 class="section-title">Latest Drops</h2>
+        <p class="section-subtitle">Strictly limited runs. No restocks.</p>
+        
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterProducts('all', this)">All Items</button>
+            <button class="tab-btn" onclick="filterProducts('tees', this)">T-Shirts</button>
+            <button class="tab-btn" onclick="filterProducts('hoodies', this)">Hoodies</button>
+        </div>
+
+        <div class="grid" id="productGrid">
+            <div class="product-card" data-category="tees">
+                <div class="product-img-container">
+                    <span class="product-badge">New</span>
+                    <img src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600" alt="Oversized Graphic Tee" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Oversized Graphic Tee v1.0</div>
+                    <div class="product-price">₹1,499.00</div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Oversized Graphic Tee v1.0', 1499, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600')">Add To Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="hoodies">
+                <div class="product-img-container">
+                    <span class="product-badge">Limited</span>
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600" alt="Nest Community Hoodie" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Nest Community Hoodie</div>
+                    <div class="product-price">₹2,899.00</div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Nest Community Hoodie', 2899, 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600')">Add To Cart</button>
+                </div>
+            </div>
+            <div class="product-card" data-category="tees">
+                <div class="product-img-container">
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600" alt="Artisans Signature Drop" class="product-img">
+                </div>
+                <div class="product-info">
+                    <div class="product-title">Artisans Signature Drop</div>
+                    <div class="product-price">₹1,299.00</div>
+                    <button class="add-to-cart-btn" onclick="addToCart('Artisans Signature Drop', 1299, 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=600')">Add To Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="process" style="background-color: #090909; border-top: 1px solid var(--border-color);">
+        <h2 class="section-title">Behind the Studio</h2>
+        <p class="section-subtitle">A look into our production process.</p>
+        
+        <div class="process-showcase">
+            <div class="process-card">
+                <img src="https://images.unsplash.com/photo-1520004481431-240ebe000452?q=80&w=500" alt="Sourcing">
+                <div class="process-info">
+                    <div class="process-step">Step 01</div>
+                    <h4>Heavyweight Fabric Sourcing</h4>
+                    <p>We start with heavy custom-knit 100% loopback combed cotton. This ensures every t-shirt and hoodie maintains its structural shape even after repeated wear.</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500" alt="Printing">
+                <div class="process-info">
+                    <div class="process-step">Step 02</div>
+                    <h4>High-Density Screen Printing</h4>
+                    <p>Our typographic logos and custom designs are applied using thick, high-density plastisol and puff ink systems, cured at high temperatures to prevent cracking.</p>
+                </div>
+            </div>
+            <div class="process-card">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=500" alt="Inspection">
+                <div class="process-info">
+                    <div class="process-step">Step 03</div>
+                    <h4>Finished Product Audit</h4>
+                    <p>Every piece goes through pre-shrinkage testing and a manual quality inspection to verify stitch tracking before it's packed into our custom eco-bags.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="lookbook">
+        <h2 class="section-title">Vol. III Lookbook</h2>
+        <p class="section-subtitle">Visual editorial architecture for the current season.</p>
+        <div class="lookbook-grid">
+            <div class="lookbook-item">
+                <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=600" alt="Editorial Look">
+                <div class="lookbook-overlay">Atmosphere 01</div>
+            </div>
+            <div class="lookbook-item">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600" alt="Editorial Look">
+                <div class="lookbook-overlay">Silhouette Core</div>
+            </div>
+            <div class="lookbook-item">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=600" alt="Editorial Look">
+                <div class="lookbook-overlay">Texture Base</div>
+            </div>
+            <div class="lookbook-item">
+                <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=600" alt="Editorial Look">
+                <div class="lookbook-overlay">Structure Drop</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="size-banner">
+        <h2 style="font-size: 2rem; margin-bottom: 15px; text-transform: uppercase;">Unsure About Sizing?</h2>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Our designs feature a distinct boxy, modern oversized silhouette.</p>
+        <button class="btn btn-outline" id="openSizeBtn">View Digital Sizing Matrix</button>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">The Nest Journal</h2>
+        <p class="section-subtitle">Real feedback from our community.</p>
+        
+        <div class="journal-container">
+            <div class="review-slide active">
+                <p class="review-quote">"The heavy premium feel of the v1.0 tee is incredible. It keeps its structured fit even after multiple washes. Hands down the cleanest streetwear dropping out of India right now."</p>
+                <div class="review-author">— Aman K., Delhi</div>
+            </div>
+            <div class="review-slide">
+                <p class="review-quote">"Spotted them on Instagram and ended up picking up the hoodie at Kix in Indore. The fit is perfectly boxy and relaxed without feeling way too massive. Worth every rupee."</p>
+                <div class="review-author">— Priyal S., Indore</div>
+            </div>
+            <div class="review-slide">
+                <p class="review-quote">"Super clean typography and heavy cotton drop. Their 10% prepaid checkout incentive is a nice touch, and delivery took just 3 days to get to my door."</p>
+                <div class="review-author">— Rohan M., Mumbai</div>
+            </div>
+
+            <div class="slider-controls">
+                <span class="control-dot active" onclick="currentSlide(0)"></span>
+                <span class="control-dot" onclick="currentSlide(1)"></span>
+                <span class="control-dot" onclick="currentSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">#NestCommunity</h2>
+        <p class="section-subtitle">Spotted in the wild. Tag @artisans__nest to get featured.</p>
+        <div class="ig-grid">
+            <div class="ig-post">
+                <img src="https://images.unsplash.com/photo-1483389122118-baf1173c3f4b?q=80&w=500" alt="Community">
+                <div class="ig-post-overlay">View Fit</div>
+            </div>
+            <div class="ig-post">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=500" alt="Community">
+                <div class="ig-post-overlay">View Setup</div>
+            </div>
+            <div class="ig-post">
+                <img src="https://images.unsplash.com/photo-1578587018452-892bacefd3f2?q=80&w=500" alt="Community">
+                <div class="ig-post-overlay">View Details</div>
+            </div>
+            <div class="ig-post">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=500" alt="Community">
+                <div class="ig-post-overlay">View Silhouette</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="faqs" style="background-color: var(--surface-color);">
+        <h2 class="section-title">Support & Guidelines</h2>
+        <p class="section-subtitle">Everything you need to know about drops, returns, and shipping.</p>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>How do I claim the 10% prepaid discount?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    The 10% discount applies automatically at checkout when you choose UPI, credit card, or net banking options. No manual coupon code is required.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>What is your shipping timeline?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Orders are processed within 24 to 48 hours. Delivery to major metro cities typically takes 3–5 business days via priority air couriers.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Can I exchange sizes physically at the Indore storefront?</span>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    Stock levels at @kix_india operate independently. Online purchases must be managed, returned, or exchanged directly through our centralized online support portal.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Bag</h3>
+            <button class="close-cart-btn" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItemsContainer">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;" id="emptyCartText">Your bag is currently empty.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total Amount:</span>
+                <span id="cartTotalSum">₹0.00</span>
+            </div>
+            <button class="btn" style="width: 100%; text-align: center;" onclick="alert('Proceeding to secure checkout payment gateway with automatic 10% prepaid discount applied!')">Proceed To Payment</button>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="sizeModal">
+        <div class="modal-content">
+            <button class="close-modal-btn" id="closeModalBtn">&times;</button>
+            <h3 style="text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Oversized Fitment Grid</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Measurements are displayed in inches.</p>
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>Size Tag</th>
+                        <th>Chest Width</th>
+                        <th>Length</th>
+                        <th>Sleeve</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>S</td><td>44</td><td>27</td><td>8.5</td></tr>
+                    <tr><td>M</td><td>46</td><td>28</td><td>9.0</td></tr>
+                    <tr><td>L</td><td>48</td><td>29</td><td>9.5</td></tr>
+                    <tr><td>XL</td><td>50</td><td>30</td><td>10.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h4>Artisans Nest</h4>
+                <p>Curating exceptional heavyweight apparel layouts built for longevity, architectural silhouette, and comfort.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Navigation</h5>
+                <ul>
+                    <li><a href="#shop">Shop Drops</a></li>
+                    <li><a href="#story">Our Roots</a></li>
+                    <li><a href="#process">The Craft</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h5>Social Hub</h5>
+                <ul>
+                    <li><a href="https://instagram.com/artisans__nest" target="_blank">Instagram</a></li>
+                    <li><a href="#">Threads</a></li>
+                    <li><a href="#">Digital Community</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Artisans Nest. Structural architecture engineered via SolveTech.</p>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+
+        // Elements Hooks
+        const cartSidebar = document.getElementById('cartSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const openCartBtn = document.getElementById('openCartBtn');
+        const closeCartBtn = document.getElementById('closeCartBtn');
+        const sizeModal = document.getElementById('sizeModal');
+        const openSizeBtn = document.getElementById('openSizeBtn');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const cartBadge = document.getElementById('cartBadge');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const cartTotalSum = document.getElementById('cartTotalSum');
+        const emptyCartText = document.getElementById('emptyCartText');
+
+        // Dynamic Cart Open / Close System Controls
+        openCartBtn.addEventListener('click', () => { cartSidebar.classList.add('open'); sidebarOverlay.style.display = 'block'; });
+        closeCartBtn.addEventListener('click', () => { cartSidebar.classList.remove('open'); sidebarOverlay.style.display = 'none'; });
+        
+        openSizeBtn.addEventListener('click', () => { sizeModal.style.display = 'flex'; sidebarOverlay.style.display = 'block'; });
+        closeModalBtn.addEventListener('click', () => { sizeModal.style.display = 'none'; sidebarOverlay.style.display = 'none'; });
+
+        sidebarOverlay.addEventListener('click', () => {
+            cartSidebar.classList.remove('open');
+            sizeModal.style.display = 'none';
+            sidebarOverlay.style.display = 'none';
+        });
+
+        // Shop Category Filter Logic
+        function filterProducts(category, element) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Accordion FAQ Toggles
+        function toggleFaq(element) {
+            element.parentElement.classList.toggle('active');
+        }
+
+        // Testimonial Journal Slider Engine Logic
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.review-slide');
+        const dots = document.querySelectorAll('.control-dot');
+
+        function currentSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slideIndex = index;
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+        }
+
+        // Auto slide change cycle every 7 seconds
+        setInterval(() => {
+            let nextIndex = (slideIndex + 1) % slides.length;
+            currentSlide(nextIndex);
+        }, 7000);
+
+        // Interactive Shopping Cart Adding System 
+        function addToCart(title, price, image) {
+            const existingItem = cart.find(item => item.title === title);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ title, price, image, quantity: 1 });
+            }
+            updateCartUI();
+            cartSidebar.classList.add('open');
+            sidebarOverlay.style.display = 'block';
+        }
+
+        function updateCartUI() {
+            cartItemsContainer.innerHTML = '';
+            let totalItemsCount = 0;
+            let totalPriceSum = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.appendChild(emptyCartText);
+            } else {
+                cart.forEach(item => {
+                    totalItemsCount += item.quantity;
+                    totalPriceSum += (item.price * item.quantity);
+
+                    const itemRow = document.createElement('div');
+                    itemRow.classList.add('cart-item');
+                    itemRow.innerHTML = `
+                        <img src="${item.image}" class="cart-item-img" alt="${item.title}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">Qty: ${item.quantity} &times; ₹${item.price}</div>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(itemRow);
+                });
+            }
+
+            cartBadge.textContent = totalItemsCount;
+            cartTotalSum.textContent = `₹${totalPriceSum.toLocaleString('en-IN')}.00`;
+        }
+    </script>
+</body>
+</html>
